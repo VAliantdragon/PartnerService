@@ -1,0 +1,43 @@
+# === Server Configuration ===
+server:
+  port: 8083 # The unique port for the Partner Service
+
+# === Application Info ===
+spring:
+  application:
+    name: partner-service
+
+  # === DataSource Configuration (PostgreSQL) ===
+  datasource:
+    url: jdbc:postgresql://localhost:5432/partner_db # Replace with your DB name
+    username: OMESH.S # Replace with your username
+    password: admin # Replace with your password
+    driver-class-name: org.postgresql.Driver
+
+  # === JPA & Hibernate Configuration ===
+  jpa:
+    hibernate:
+      # We let Flyway manage the schema, so we set ddl-auto to 'validate'.
+      # This tells Hibernate to check if the Java @Entity models match the database tables.
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        # Improves readability of the SQL logs
+        format_sql: true
+
+  # === Flyway Database Migration Configuration ===
+  flyway:
+    # When true, Flyway will automatically run new migration scripts on startup.
+    enabled: true
+    # The location of our SQL migration scripts.
+    locations: classpath:db/migration
+
+# === OpenAPI (Swagger) Configuration ===
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /api-docs
+  paths-to-match: /api/v1/**

@@ -1,0 +1,30 @@
+# Docker Compose file version
+version: '3.8'
+
+# Define the services (containers) we want to run
+services:
+  # This is our PostgreSQL database service
+  postgres:
+    # Use the official PostgreSQL image from Docker Hub, version 16
+    image: postgres:16
+    # Name the container for easy identification
+    container_name: partner_postgres
+    # Define environment variables to configure the database on first run
+    environment:
+      # This sets the password for the default 'postgres' user.
+      # !! THIS IS THE PASSWORD YOU WILL USE IN YOUR SPRING APP !!
+      POSTGRES_PASSWORD: admin
+      # This creates a new database named 'partners_db' when the container starts.
+      POSTGRES_DB: partner_db
+    # Map the port inside the container (5432) to a port on your local machine (5432).
+    # This allows your Spring app (and DBeaver) to connect to it via localhost:5432.
+    ports:
+      - "5432:5432"
+    # (Optional but recommended) This saves the database data to a local folder
+    # so your data persists even if you stop and restart the container.
+    volumes:
+      - ./postgres-data:/var/lib/postgresql/data
+
+# Define a named volume for data persistence
+volumes:
+  postgres-data:
