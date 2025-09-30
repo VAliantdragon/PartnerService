@@ -9,8 +9,8 @@ spring:
 
   # === DataSource Configuration (PostgreSQL) ===
   datasource:
-    url: jdbc:postgresql://localhost:5432/partner_db # Replace with your DB name
-    username: OMESH.S # Replace with your username
+    url: jdbc:postgresql://localhost:5434/partner_db # Replace with your DB name
+    username: postgres # Replace with your username
     password: admin # Replace with your password
     driver-class-name: org.postgresql.Driver
 
@@ -19,7 +19,7 @@ spring:
     hibernate:
       # We let Flyway manage the schema, so we set ddl-auto to 'validate'.
       # This tells Hibernate to check if the Java @Entity models match the database tables.
-      ddl-auto: validate
+      ddl-auto: update
     show-sql: true
     properties:
       hibernate:
@@ -27,12 +27,25 @@ spring:
         # Improves readability of the SQL logs
         format_sql: true
 
-  # === Flyway Database Migration Configuration ===
-  flyway:
-    # When true, Flyway will automatically run new migration scripts on startup.
-    enabled: true
-    # The location of our SQL migration scripts.
-    locations: classpath:db/migration
+#  # === Flyway Database Migration Configuration ===
+#  flyway:
+#    # When true, Flyway will automatically run new migration scripts on startup.
+#    enabled: true
+#    # The location of our SQL migration scripts.
+#    locations: classpath:db/migration
+
+# ...
+
+# === Eureka Client Configuration ===
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+
+# === JWT Configuration ===
+jwt: # <-- This looks correct, but let's re-verify
+  secret: bXlTdXBlclNlY3JldEtleUZvckpXVFRoYXpJc0xvbmVub3VnaEFuZFNlYY3VyZQ==
 
 # === OpenAPI (Swagger) Configuration ===
 springdoc:

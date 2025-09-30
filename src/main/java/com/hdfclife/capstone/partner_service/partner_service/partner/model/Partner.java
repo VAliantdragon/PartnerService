@@ -15,7 +15,7 @@ public class Partner {
 
     @Id
     @GeneratedValue
-    @GenericGenerator(name = "UUID", strategy = "org.hibernate.id.UUIDGenerator")
+    @GenericGenerator(name = "UUID", strategy = "")
     @Column(columnDefinition = "uuid", updatable = false, nullable = false)
     private UUID id;
 

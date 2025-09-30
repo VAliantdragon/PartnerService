@@ -19,7 +19,7 @@ services:
     # Map the port inside the container (5432) to a port on your local machine (5432).
     # This allows your Spring app (and DBeaver) to connect to it via localhost:5432.
     ports:
-      - "5432:5432"
+      - "5434:5432"
     # (Optional but recommended) This saves the database data to a local folder
     # so your data persists even if you stop and restart the container.
     volumes:

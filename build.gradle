@@ -1,12 +1,12 @@
 plugins {
 	id 'java'
-	id 'org.springframework.boot' version '3.5.6'
-	id 'io.spring.dependency-management' version '1.1.7'
+	// For guaranteed stability, let's use a known compatible pair
+	id 'org.springframework.boot' version '3.2.5'
+	id 'io.spring.dependency-management' version '1.1.4'
 }
 
 group = 'com.hdfclife.capstone.partner_service'
 version = '0.0.1-SNAPSHOT'
-description = 'Partner Service Microservices for capstone 2'
 
 java {
 	toolchain {
@@ -14,24 +14,17 @@ java {
 	}
 }
 
+// THIS IS THE MISSING BLOCK
+// Define a variable for the Spring Cloud version
+ext {
+	set('springCloudVersion', "2023.0.1")
+}
+
 repositories {
 	mavenCentral()
 }
 
 dependencies {
-//	implementation 'org.springframework.boot:spring-boot-starter-actuator'
-//	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-//	implementation 'org.springframework.boot:spring-boot-starter-security'
-//	implementation 'org.springframework.boot:spring-boot-starter-validation'
-//	implementation 'org.springframework.boot:spring-boot-starter-web'
-//	implementation 'org.flywaydb:flyway-core'
-//	implementation 'org.flywaydb:flyway-database-postgresql'
-//	developmentOnly 'org.springframework.boot:spring-boot-devtools'
-//	runtimeOnly 'org.postgresql:postgresql'
-//	testImplementation 'org.springframework.boot:spring-boot-starter-test'
-//	testImplementation 'org.springframework.security:spring-security-test'
-//	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-
 	// Core Spring Boot
 	implementation 'org.springframework.boot:spring-boot-starter-web'
 	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
@@ -39,24 +32,39 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-validation'
 	developmentOnly 'org.springframework.boot:spring-boot-devtools'
 
-	// Database
+	// Database & Migrations
 	runtimeOnly 'org.postgresql:postgresql'
-	// Flyway for database migrations
-	implementation 'org.flywaydb:flyway-core'
-	implementation 'org.flywaydb:flyway-database-postgresql'
+	// Let the Flyway BOM manage these versions
+//	implementation 'org.flywaydb:flyway-core'
+//	implementation 'org.flywaydb:flyway-database-postgresql'
 
-	// Optional but recommended for boilerplate reduction
+	// Microservice & Discovery
+	implementation 'org.springframework.cloud:spring-cloud-starter-netflix-eureka-client'
+
+	// API Documentation & JWT
+	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.5.0'
+	implementation 'io.jsonwebtoken:jjwt-api:0.12.5'
+	runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.12.5'
+	runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.12.5'
+
+	// Developer Tools
 	compileOnly 'org.projectlombok:lombok'
 	annotationProcessor 'org.projectlombok:lombok'
 
-	// OpenAPI (Swagger) for API Documentation
-	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.5.0'
-
-	// Testing - Testcontainers for real DB integration tests
+	// Testing
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	testImplementation 'org.springframework.security:spring-security-test'
 	testImplementation 'org.testcontainers:junit-jupiter:1.19.7'
 	testImplementation 'org.testcontainers:postgresql:1.19.7'
+}
+
+// THIS IS THE CORRECTED DEPENDENCY MANAGEMENT BLOCK
+dependencyManagement {
+	imports {
+		// Import both BOMs in the same block
+		mavenBom "org.springframework.cloud:spring-cloud-dependencies:${springCloudVersion}"
+//		mavenBom "org.flywaydb:flyway-bom:9.22.3"
+	}
 }
 
 tasks.named('test') {
